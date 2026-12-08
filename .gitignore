@@ -1,0 +1,60 @@
+# ===== Python =====
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+pip-*
+.wheel-cache/
+backend/pytest-of-*/
+
+# ===== 环境变量与密钥（保留 .env.example）=====
+.env
+.env.local
+.env.*.local
+backend/.env
+backend/.env.local
+frontend/.env
+frontend/.env.local
+backend/.secrets/
+!backend/.env.example
+!frontend/.env.example
+
+# ===== 本地暂存 / 临时目录 =====
+backend/.staging/
+backend/.staging-test/
+tmp/
+temp/
+
+# ===== Node / Next.js =====
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+.eslintcache
+
+# ===== 数据库、备份与数据导出 =====
+*.sql
+*.db
+*.sqlite
+*.sqlite3
+*.dump
+*.bak
+artifacts/
+backend/artifacts/
+
+# ===== 测试与日志产物 =====
+test-results/
+playwright-report/
+blob-report/
+coverage/
+*.log
+
+# ===== 编辑器与系统 =====
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

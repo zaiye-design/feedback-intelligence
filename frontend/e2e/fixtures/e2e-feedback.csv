@@ -1,0 +1,11 @@
+Issue编号,标题,正文,状态,作者,标签,评论数,创建时间,更新时间,链接
+950001,无法连接本地 Ollama 服务,"在设置中配置本地 Ollama 地址后，对话时提示连接失败，日志显示 ECONNREFUSED。已确认 Ollama 服务本身可以访问。",open,e2e_user,"bug, 连接",4,2024-05-01 10:00:00,2024-05-02 11:00:00,https://github.com/CherryHQ/cherry-studio/issues/950001
+950002,希望支持深色模式,Dark mode is not available on Windows. Please add a dark theme option for the main chat window.,open,e2e_user,"enhancement, ui",0,2024-05-03 09:30:00,2024-05-03 09:30:00,https://github.com/CherryHQ/cherry-studio/issues/950002
+950003,知识库导入 PDF 后无法检索,"上传了一份 200 页的 PDF 到知识库，索引完成后提问仍然提示没有相关内容。",open,e2e_user,"bug, 知识库",7,2024-05-04 14:00:00,2024-05-06 10:20:00,https://github.com/CherryHQ/cherry-studio/issues/950003
+950004,已修复：启动时白屏,"升级到最新版本后启动白屏，回退版本可以正常使用。",closed,e2e_user,bug,12,2024-04-10 08:00:00,2024-04-18 16:00:00,https://github.com/CherryHQ/cherry-studio/issues/950004
+,缺少 Issue 编号的异常行,这一行用于验证异常数据的提示与跳过逻辑。,open,e2e_user,,0,2024-05-05,,https://github.com/CherryHQ/cherry-studio/issues/950005
+950001,文件内重复行,与第一行 Issue 编号相同，应被识别为重复。,open,e2e_user,"bug, 连接",4,2024-05-01 10:00:00,2024-05-02 11:00:00,https://github.com/CherryHQ/cherry-studio/issues/950001
+950006,Provider 配置丢失,"配置了多个 OpenAI 兼容 Provider，重启应用后其中一个配置消失。",open,e2e_user,"bug, provider",2,2024-05-07 11:15:00,2024-05-07 12:00:00,https://github.com/CherryHQ/cherry-studio/issues/950006
+950007,Add Mermaid rendering support,It would be great if assistant messages containing Mermaid diagrams could be rendered as diagrams.,open,e2e_user,enhancement,3,2024-05-08 07:45:00,2024-05-09 08:10:00,https://github.com/CherryHQ/cherry-studio/issues/950007
+950008,导出对话为 Markdown 时中文乱码,"导出包含中文的对话记录为 Markdown，使用某些编辑器打开会出现乱码。",closed,e2e_user,"bug, 导出",1,2024-04-22 15:20:00,2024-04-25 09:00:00,https://github.com/CherryHQ/cherry-studio/issues/950008
+950009,希望增加对话分组功能,"会话列表越来越长，希望能按项目或主题对会话分组管理。",open,e2e_user,"enhancement, ux",6,2024-05-10 10:05:00,2024-05-11 09:40:00,https://github.com/CherryHQ/cherry-studio/issues/950009

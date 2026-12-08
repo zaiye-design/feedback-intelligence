@@ -1,0 +1,4 @@
+﻿Issue编号,标题,正文,状态,作者,标签,评论数,创建时间,更新时间,链接
+101,无法连接 Ollama 服务,配置本地 Ollama 后提示连接失败，日志显示 ECONNREFUSED。,open,alice,"bug, 连接",3,2024-05-01 10:00:00,2024-05-02 11:00:00,https://github.com/CherryHQ/cherry-studio/issues/101
+102,Dark mode request,Please add a dark theme for the chat window.,open,bob,"enhancement,ui",0,2024-05-03,2024-05-03,https://github.com/CherryHQ/cherry-studio/issues/102
+103,已关闭的旧问题,这个问题已经修复了。,closed,carol,,,2024-04-20,2024-04-21,https://github.com/CherryHQ/cherry-studio/issues/103

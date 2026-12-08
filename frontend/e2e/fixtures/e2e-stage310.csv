@@ -1,0 +1,5 @@
+Issue编号,标题,正文,状态,作者,标签,评论数,创建时间,更新时间,链接,仓库,来源
+980001,Fix: 企业微信通知发送失败,配置企业微信机器人后，任务完成通知没有发送成功，日志显示 webhook 返回 400。,open,s3_user,"bug, 通知",2,2024/06/10 09:00,2024/06/10 10:00,https://github.com/CherryHQ/cherry-studio/issues/980001,CherryHQ/cherry-studio,Cherry Studio
+980002,Feature: 支持按标签批量导出对话,希望可以把带某个标签的对话一次性导出为 Markdown，而不是逐条导出。,open,s3_user,"enhancement, 导出",0,2024/06/11 11:30,2024/06/11 11:30,https://github.com/CherryHQ/cherry-studio/issues/980002,CherryHQ/cherry-studio,Cherry Studio
+980003,Agent 调用 MCP 工具时偶发超时,使用 MCP 工具查询数据库时，等待 30 秒后报 timeout，重试有时成功。另外希望超时时间可以配置。,open,s3_user,"bug, agent",5,2024/06/12 14:20,2024/06/13 08:10,https://github.com/CherryHQ/cherry-studio/issues/980003,CherryHQ/cherry-studio,Cherry Studio
+980004,Performance: 长对话切换卡顿,Conversation with more than 200 messages freezes for about 3 seconds when switching tabs.,open,s3_user,"performance, ui",3,2024/06/14 16:45,2024/06/14 16:45,https://github.com/CherryHQ/cherry-studio/issues/980004,CherryHQ/cherry-studio,Cherry Studio
