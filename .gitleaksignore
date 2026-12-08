@@ -1,0 +1,8 @@
+# gitleaks 误报基线（人工复核后添加，禁止在此放真实凭证）
+# 三条均为非敏感内容：
+# 1) backend/tests/test_ai_config.py:22  单元测试用假密钥（sk-test-...），不连接任何服务
+# 2) backend/tests/test_llm_provider.py:23 单元测试用假密钥，不连接任何服务
+# 3) docs/api.md:612  幂等键示例 "nightly-2026-12-04"，被 generic-api-key 规则误判
+edfcba255b0b3d904803f4c124b81b57199843f4:backend/tests/test_ai_config.py:generic-api-key:22
+edfcba255b0b3d904803f4c124b81b57199843f4:backend/tests/test_llm_provider.py:generic-api-key:23
+edfcba255b0b3d904803f4c124b81b57199843f4:docs/api.md:generic-api-key:612
