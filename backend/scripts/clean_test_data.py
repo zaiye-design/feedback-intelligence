@@ -23,6 +23,8 @@ sys.path.insert(0, str(BACKEND_DIR))
 
 from sqlalchemy import delete, exists, func, select  # noqa: E402
 
+from app.config import get_settings
+from app.release_database import E2E_DATABASE, RELEASE_DATABASES, check_connection, checked_url
 from app.db import SessionLocal  # noqa: E402
 from app.models import (  # noqa: E402
     AnalysisRun,
@@ -71,7 +73,10 @@ def reset_e2e(session, force: bool) -> None:
 
 
 def main(dry_run: bool = False, e2e_reset: bool = False, force: bool = False) -> None:
+    allowed = (E2E_DATABASE,) if e2e_reset else RELEASE_DATABASES
+    target = checked_url(get_settings().database_url, allowed)
     with SessionLocal() as session:
+        check_connection(session.connection(), target.database)
         if e2e_reset:
             print(
                 "e2e reset: clusters",

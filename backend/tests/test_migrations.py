@@ -28,7 +28,6 @@ def test_migration_is_repeatable():
 
     config = Config(str(BACKEND_DIR / "alembic.ini"))
     config.set_main_option("script_location", str(BACKEND_DIR / "alembic"))
-    config.set_main_option("sqlalchemy.url", TEST_DB_URL)
     command.upgrade(config, "head")
     command.upgrade(config, "head")
 

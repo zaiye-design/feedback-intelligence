@@ -22,7 +22,7 @@ export default async function SettingsPage() {
     { label: "当前阶段", value: "Stage 2 · AI 反馈分析引擎" },
     { label: "前端框架", value: "Next.js 15 · React 19 · Tailwind CSS" },
     { label: "后端框架", value: "FastAPI · SQLAlchemy 2 · Alembic" },
-    { label: "数据库", value: "PostgreSQL 16（独立实例，端口 5434）" },
+    { label: "数据库", value: "PostgreSQL 16（发布副本独立实例）" },
     { label: "数据来源", value: "Cherry Studio GitHub Issues" },
   ];
 

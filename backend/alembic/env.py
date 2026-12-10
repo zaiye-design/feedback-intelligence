@@ -6,6 +6,7 @@ from alembic import context
 from sqlalchemy import engine_from_config, pool
 
 from app.config import get_settings
+from app.release_database import RELEASE_DATABASES, check_connection, checked_url
 from app.db import Base
 
 # Import models so Base.metadata is fully populated for autogenerate.
@@ -17,7 +18,8 @@ if config.config_file_name is not None:
     fileConfig(config.config_file_name)
 
 settings = get_settings()
-config.set_main_option("sqlalchemy.url", settings.database_url)
+migration_url = checked_url(settings.database_url, RELEASE_DATABASES)
+config.set_main_option("sqlalchemy.url", settings.database_url.replace("%", "%%"))
 
 target_metadata = Base.metadata
 
@@ -41,6 +43,8 @@ def run_migrations_online() -> None:
         poolclass=pool.NullPool,
     )
     with connectable.connect() as connection:
+        check_connection(connection, migration_url.database)
+        connection.commit()
         context.configure(
             connection=connection,
             target_metadata=target_metadata,

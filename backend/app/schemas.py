@@ -11,6 +11,7 @@ class HealthResponse(BaseModel):
     status: str
     database: str
     database_name: str | None = None
+    database_cluster: str | None = None
     app: str
     version: str
     time: datetime

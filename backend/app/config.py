@@ -20,7 +20,7 @@ class Settings(BaseSettings):
     api_prefix: str = "/api"
 
     database_url: str = (
-        "postgresql+psycopg2://feedback:feedback_local_dev@127.0.0.1:5434/feedback_intelligence"
+        "postgresql+psycopg2://feedback:feedback_local_dev@127.0.0.1:5435/feedback_intelligence_release_dev"
     )
     db_pool_size: int = 5
     db_max_overflow: int = 5

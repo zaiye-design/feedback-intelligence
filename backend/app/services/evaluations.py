@@ -208,7 +208,8 @@ def _analysis_dict(analysis: FeedbackAnalysis) -> dict:
     from app.api.analysis import _analysis_out
 
     payload = _analysis_out(analysis, include_raw=True).model_dump(mode="json")
-    payload["problem_unit_count"] = len((analysis.structured_result or {}).get("problem_units") or [])
+    units = (analysis.structured_result or {}).get("problem_units")
+    payload["problem_unit_count"] = len(units) if isinstance(units, list) else None
     quality = (payload.get("evidence_validation") or {}).get("quality") or {}
     payload["quality_verdict"] = quality.get("verdict")
     payload["quality_usable_quotes"] = quality.get("usable_quotes")
@@ -523,12 +524,7 @@ def stats(db: Session) -> dict:
         }
 
     classification_correct = sum(1 for e in evaluations if e.classification_verdict == "correct")
-    nature_correct = sum(
-        1
-        for e in evaluations
-        if analyses.get(e.analysis_id) is not None
-        and e.nature_verdict == analyses[e.analysis_id].feedback_nature
-    )
+    nature_correct = sum(1 for e in evaluations if e.nature_verdict == "correct")
     subtype_correct = sum(1 for e in evaluations if e.subtype_verdict == "correct")
     segmentation_correct = sum(1 for e in evaluations if e.segmentation_verdict == "correct")
 

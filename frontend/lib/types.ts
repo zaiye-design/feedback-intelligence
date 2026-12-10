@@ -233,7 +233,7 @@ export type StructuredAnalysis = {
   core_problem: string;
   is_multi_problem: boolean | null;
   needs_manual_review: boolean;
-  problem_units: ProblemUnit[];
+  problem_units?: ProblemUnit[] | null;
   evidence_quotes: EvidenceQuote[];
   evidence_status: string;
   environment: EnvironmentInfo;
@@ -571,7 +571,7 @@ export type EvaluationEvent = {
 };
 
 export type EvaluationAnalysis = AnalysisDetail & {
-  problem_unit_count: number;
+  problem_unit_count?: number | null;
   quality_verdict: string | null;
   quality_usable_quotes: number | null;
   quality_total_quotes: number | null;

@@ -1,3 +1,14 @@
+import type { EvaluationAnalysis, StructuredAnalysis } from "./types";
+
+export function problemUnitCountLabel(analysis: {
+  problem_unit_count?: EvaluationAnalysis["problem_unit_count"];
+  structured_result: Pick<StructuredAnalysis, "problem_units"> | null;
+}): string {
+  const units = analysis.structured_result?.problem_units;
+  const count = analysis.problem_unit_count ?? (Array.isArray(units) ? units.length : null);
+  return count == null ? "未提供" : `${count} 个问题单元`;
+}
+
 export const EVALUATION_STATUS_LABELS: Record<string, string> = {
   pending_review: "待审核",
   reviewed: "已审核",

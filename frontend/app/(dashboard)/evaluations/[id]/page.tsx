@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ExternalLink, History, Scale } from "lucide-react";
 
 import { api, safeRequest } from "@/lib/api";
-import { evaluationStatusClass, evaluationStatusLabel, verdictLabel } from "@/lib/evaluation-format";
+import { evaluationStatusClass, evaluationStatusLabel, problemUnitCountLabel, verdictLabel } from "@/lib/evaluation-format";
 import { evidenceQualityClass, evidenceQualityLabel } from "@/lib/analysis-format";
 import { AutoEvaluationCard } from "@/components/auto-evaluation-card";
 import { CalibrationCard } from "@/components/calibration-card";
@@ -70,7 +70,7 @@ export default async function EvaluationDetailPage({
   const calibration = calibrationResult.ok ? calibrationResult.data : null;
 
   const structured: StructuredAnalysis = selected.structured_result ?? ({} as StructuredAnalysis);
-  const units = structured.problem_units ?? [];
+  const units = structured.problem_units;
   const evidence = selected.evidence_validation ?? null;
   const environment = structured.environment ?? {};
   const rootCauses = structured.root_causes ?? [];
@@ -165,9 +165,11 @@ export default async function EvaluationDetailPage({
               <div>
                 <div className="mb-2 flex items-center gap-2 text-[12px] text-slate-500">
                   问题拆分
-                  <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] text-slate-600">{units.length} 个单元</span>
+                  <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] text-slate-600">{problemUnitCountLabel(selected)}</span>
                 </div>
-                {units.length === 0 ? (
+                {!units ? (
+                  <p className="text-[12px] text-slate-500">未提供问题单元明细</p>
+                ) : units.length === 0 ? (
                   <div className="text-[12px] text-slate-400">模型未拆分出问题单元</div>
                 ) : (
                   <div className="space-y-2.5">

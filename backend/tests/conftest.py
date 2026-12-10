@@ -1,6 +1,6 @@
 """Pytest fixtures.
 
-Tests run against a dedicated PostgreSQL database (``feedback_intelligence_test``)
+Tests run against a dedicated PostgreSQL database (``feedback_intelligence_release_pytest``)
 created on the same isolated container. The development database is never touched.
 """
 
@@ -13,11 +13,18 @@ from pathlib import Path
 BACKEND_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(BACKEND_DIR))
 
-TEST_DB_NAME = "feedback_intelligence_test"
-ADMIN_DB_URL = "postgresql+psycopg2://feedback:feedback_local_dev@127.0.0.1:5434/postgres"
-TEST_DB_URL = (
-    f"postgresql+psycopg2://feedback:feedback_local_dev@127.0.0.1:5434/{TEST_DB_NAME}"
+from app.release_database import PYTEST_DATABASE, check_connection, checked_url  # noqa: E402
+
+TEST_DB_NAME = PYTEST_DATABASE
+test_url = checked_url(
+    os.environ.get(
+        "PYTEST_DATABASE_URL",
+        "postgresql+psycopg2://feedback:feedback_local_dev@127.0.0.1:5435/feedback_intelligence_release_pytest",
+    ),
+    (PYTEST_DATABASE,),
 )
+TEST_DB_URL = test_url.render_as_string(hide_password=False)
+ADMIN_DB_URL = test_url.set(database="postgres")
 
 # Must be set before app.config is imported anywhere.
 os.environ["DATABASE_URL"] = TEST_DB_URL
@@ -42,6 +49,7 @@ _default_provider_factory = None
 def _recreate_test_database() -> None:
     admin = create_engine(ADMIN_DB_URL, isolation_level="AUTOCOMMIT")
     with admin.connect() as conn:
+        check_connection(conn, "postgres")
         conn.execute(
             text(
                 "SELECT pg_terminate_backend(pid) FROM pg_stat_activity "
@@ -59,7 +67,6 @@ def migrated_database():
     _recreate_test_database()
     config = Config(str(BACKEND_DIR / "alembic.ini"))
     config.set_main_option("script_location", str(BACKEND_DIR / "alembic"))
-    config.set_main_option("sqlalchemy.url", TEST_DB_URL)
     command.upgrade(config, "head")
     yield
     engine = create_engine(TEST_DB_URL)

@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import pytest
+
 from app.models import FeedbackAnalysis, FeedbackItem
 from tests.stage2_helpers import seed_feedback
 
@@ -180,6 +182,28 @@ def test_save_evaluation_counts_only_reviewed(client, db_session):
     assert stats["rates"]["classification"]["rate"] == 0.0
     assert stats["rates"]["classification"]["sufficient"] is False  # 样本小于 5
     assert stats["distributions"]["overall"]["pass_with_issues"] == 1
+
+
+@pytest.mark.parametrize(
+    ("verdicts", "numerator", "denominator", "rate"),
+    [([], 0, 0, None), (["correct"], 1, 1, 1.0), (["incorrect"], 0, 1, 0.0),
+     (["correct", "incorrect"], 1, 2, 0.5)],
+)
+def test_nature_rate_per_saved_analysis(client, db_session, verdicts, numerator, denominator, rate):
+    feedback = seed_feedback(db_session, 980201)
+    analyses = [make_analysis(db_session, feedback, prompt_version=f"demo-{i}") for i in range(2)]
+    case = client.post("/api/evaluations/cases", json={"feedback_id": feedback.id}).json()
+    for analysis, verdict in zip(analyses, verdicts):
+        saved = client.put(
+            f"/api/evaluations/cases/{case['id']}/evaluation",
+            json=verdict_payload(analysis.id, nature_verdict=verdict),
+        )
+        assert saved.status_code == 200
+    stats = client.get("/api/evaluations/stats").json()
+    assert stats["cases"]["total"] == 1
+    assert stats["rates"]["nature"] == {
+        "numerator": numerator, "denominator": denominator, "rate": rate, "sufficient": False,
+    }
 
 
 def test_update_keeps_history_and_revision(client, db_session):

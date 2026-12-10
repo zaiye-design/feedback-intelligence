@@ -45,6 +45,7 @@ next-env.d.ts
 *.bak
 artifacts/
 backend/artifacts/
+/backend/eval/stage37_dataset.json
 
 # ===== 测试与日志产物 =====
 test-results/

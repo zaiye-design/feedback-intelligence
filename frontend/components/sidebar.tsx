@@ -74,7 +74,9 @@ export function Sidebar() {
           Stage 4 · P4.2 优先级
         </div>
         <p className="mt-2 text-[11px] leading-5 text-slate-400">
-          数据来源：Cherry Studio GitHub Issues
+          {process.env.NEXT_PUBLIC_SYNTHETIC_DEMO === "true"
+            ? "演示环境 · 合成样本 / Mock"
+            : "数据来源见导入批次"}
         </p>
       </div>
     </aside>

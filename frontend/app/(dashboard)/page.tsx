@@ -28,7 +28,7 @@ export default async function OverviewPage() {
   if (!result.ok) {
     return (
       <>
-        <PageHeader title="数据总览" description="平台内真实反馈数据的整体概览。" />
+        <PageHeader title="数据总览" description="当前反馈数据集的整体概览。" />
         <BackendError message={result.error} />
       </>
     );
@@ -41,7 +41,7 @@ export default async function OverviewPage() {
     <>
       <PageHeader
         title="数据总览"
-        description="以下统计全部来自平台数据库中的真实导入数据。"
+        description="按状态、来源和导入批次查看当前数据集。"
         actions={
           <Link
             href="/import"
@@ -58,7 +58,7 @@ export default async function OverviewPage() {
           <EmptyState
             icon={Inbox}
             title="还没有任何反馈数据"
-            description="平台尚未导入真实数据，因此不会展示虚构的统计数字。请先上传 Cherry Studio 原始反馈 CSV 文件开始使用。"
+            description="当前数据集为空。导入反馈 CSV 后即可按来源和状态查看记录。"
             actionHref="/import"
             actionLabel="前往数据导入"
           />
@@ -69,13 +69,13 @@ export default async function OverviewPage() {
         <StatCard
           label="反馈总数"
           value={formatNumber(stats.total_feedback)}
-          hint="数据库中的全部反馈记录"
+          hint="当前数据集中的全部反馈记录"
           icon={MessageSquareText}
         />
         <StatCard
           label="已导入数量"
           value={formatNumber(stats.imported_total)}
-          hint="通过导入批次写入"
+          hint="已导入的反馈记录"
           icon={Database}
         />
         <StatCard
@@ -95,7 +95,7 @@ export default async function OverviewPage() {
       <div className="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-2">
         <Card>
           <CardHeader
-            title="不同来源的反馈数量"
+            title="当前来源与反馈数量"
             description={`当前共 ${formatNumber(stats.source_count)} 个数据来源`}
           />
           <div className="px-5 py-4">

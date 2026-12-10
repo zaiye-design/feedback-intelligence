@@ -21,13 +21,13 @@
 │  ├── app/errors.py          统一错误响应                           │
 │  └── SQLAlchemy 2.0 ORM + psycopg2 连接池                         │
 └───────────────────────────────┬──────────────────────────────────┘
-                                │ 5434
+                                │ 5435
                                 ▼
 ┌──────────────────── PostgreSQL 16 (Docker) ─────────────────────┐
-│  container: feedback-intelligence-postgres                       │
-│  volume   : feedback-intelligence-pgdata                         │
-│  network  : feedback-intelligence-net                            │
-│  database : feedback_intelligence  (+ feedback_intelligence_test)│
+│  container: feedback-intelligence-release-postgres               │
+│  volume   : feedback-intelligence-release-pgdata                 │
+│  network  : feedback-intelligence-release-net                    │
+│  database : feedback_intelligence_release_dev                    │
 └──────────────────────────────────────────────────────────────────┘
 ```
 
@@ -101,8 +101,8 @@ Client                FastAPI                    PostgreSQL            .staging
 ## 隔离设计（与 LoopMate 及其他项目）
 
 - 独立目录 项目根目录，未读取或修改 LoopMate 仓库。
-- 独立 Compose project `feedback-intelligence`，容器、网络、数据卷均带项目前缀。
-- PostgreSQL 绑定 `127.0.0.1:5434`，与 LoopMate 的 5432/55432/55433 无交集。
+- 独立 Compose project `feedback-intelligence-release`，容器、网络、数据卷均带项目前缀。
+- PostgreSQL 绑定 `127.0.0.1:5435`，与 LoopMate 的 5432/55432/55433 无交集。
 - 未执行任何 `docker system prune` / `volume prune`；未停止、重建他人容器。
 - 端口选择：3102、8003 已被本机其他进程占用，改用 3202、8103 并记录在 README。
 

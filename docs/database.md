@@ -1,7 +1,7 @@
 # 数据库结构说明
 
-- 引擎：PostgreSQL 16（Docker 独立实例，`127.0.0.1:5434`）
-- 数据库：`feedback_intelligence`（业务）、`feedback_intelligence_test`（pytest 专用，自动重建）
+- 引擎：PostgreSQL 16（Docker 独立实例，`127.0.0.1:5435`）
+- 数据库：`feedback_intelligence_release_dev`（开发）、`feedback_intelligence_release_pytest`（pytest 专用，自动重建）、`feedback_intelligence_release_e2e`（Playwright 专用）
 - 迁移：Alembic，当前版本 `0002_stage2_analysis`（Stage 2 增量为 `0002_stage2_analysis`）
 - 时区：`timestamptz` 存储，展示层按 `Asia/Shanghai` 渲染
 
@@ -151,19 +151,19 @@ CREATE INDEX ix_import_batches_created_at ON import_batches (created_at);
 cd backend
 .venv\Scripts\python -m alembic upgrade head        # 应用迁移
 .venv\Scripts\python -m alembic current             # 当前版本
-.venv\Scripts\python -m alembic downgrade base      # 回滚（仅开发环境）
+# 迁移入口会校验当前连接的发布实例标识及库名。按技术手册选择目标库。
 .venv\Scripts\python -m alembic revision -m "xxx"   # 新增迁移
 ```
 
 迁移文件：[0001_initial.py](../backend/alembic/versions/0001_initial.py)、[0002_stage2_analysis.py](../backend/alembic/versions/0002_stage2_analysis.py)、[0003_clusters.py](../backend/alembic/versions/0003_clusters.py)。`alembic/env.py` 从 `app.config` 读取 `DATABASE_URL`，与运行时配置同源。
 
-pytest 使用独立数据库 `feedback_intelligence_test`：session 级 fixture 先 `DROP/CREATE DATABASE`，再 `alembic upgrade head`，确保每次测试都验证迁移本身可用。
+pytest 使用独立数据库 `feedback_intelligence_release_pytest`。夹具检查 URL 和发布实例标识后执行 `DROP/CREATE DATABASE`，再 `alembic upgrade head`，确保每次测试都验证迁移本身可用。
 
 ## 数据持久化验证
 
-- Docker 命名卷 `feedback-intelligence-pgdata`，`docker compose down` 不删除卷，数据保留。
+- Docker 命名卷 `feedback-intelligence-release-pgdata`，`docker compose down` 不删除卷，数据保留。
 - 测试 `test_data_persists_in_new_connection` 使用新连接读取已提交数据，验证提交而非会话缓存。
-- 备份：`docker exec feedback-intelligence-postgres pg_dump -U feedback feedback_intelligence > backup.sql`。
+- 备份：`docker exec feedback-intelligence-release-postgres pg_dump -U feedback feedback_intelligence_release_dev > backup.sql`。
 
 ## cluster_runs（聚类任务）
 

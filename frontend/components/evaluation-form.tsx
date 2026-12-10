@@ -10,6 +10,7 @@ import {
   COMPLETENESS_LABELS,
   EVIDENCE_LABELS,
   NATURE_LABELS,
+  problemUnitCountLabel,
   OVERALL_LABELS,
   ROOT_CAUSE_LABELS,
   SEGMENTATION_LABELS,
@@ -276,7 +277,7 @@ export function EvaluationForm({ caseId, analyses, selectedAnalysis, existing, e
       </div>
       <OptionRow
         label="问题拆分质量"
-        hint={`AI：${selectedAnalysis.problem_unit_count} 个问题单元`}
+        hint={`AI：${problemUnitCountLabel(selectedAnalysis)}`}
         options={SEGMENTATION_LABELS}
         value={form.segmentation_verdict}
         onChange={(value) => update("segmentation_verdict", value)}
